@@ -1,0 +1,90 @@
+version: "3.8"
+
+services:
+  __APP_ID__:
+    # Official GoCD server image (gocd/gocd-server on
+    # Docker Hub, published by the GoCD project),
+    # version-pinned to v26.2.0 for amd64 and arm64
+    # (verified from the registry index), not latest.
+    image: gocd/gocd-server:v26.2.0
+    container_name: __APP_ID__
+    restart: unless-stopped
+    volumes:
+      # /godata holds everything the server keeps:
+      # config (cruise-config.xml, cipher, the seeded
+      # password file), the history database, artifacts,
+      # plugins and logs. Mounting the TOS data folder
+      # keeps them across restarts and upgrades. An
+      # empty folder is safe: the entrypoint below seeds
+      # the admin login before the server first starts
+      # (verified live). This is the server only:
+      # running pipeline jobs needs a separate GoCD
+      # Agent, which is not included (see the .lang).
+      - /Volume1/DockerAppData/__APP_ID__/data:/godata
+    # Web UI / API port only (8153 inside the
+    # container); agents also connect to this port.
+    ports:
+      - "18177:8153"
+    environment:
+      - TZ=${TZ:-Asia/Shanghai}
+      # The image's JRE launcher needs its lib
+      # directory on the loader path in some container
+      # runtimes (without it java fails with "error
+      # while loading shared libraries: libjli.so",
+      # verified live); pinning it here is harmless
+      # where the loader resolves it by itself.
+      - LD_LIBRARY_PATH=/gocd-jre/lib
+    # user: "0:0" is DELIBERATE, same shape as
+    # Alertmanager / Kafbat UI. The image runs as user
+    # "go" (uid 1000) by design and has no setup step
+    # that chowns /godata, so a TOS data folder created
+    # root-owned would be unwritable and the container
+    # would fail on first boot. Running as root only
+    # affects file ownership inside the mounted data
+    # folder.
+    user: "0:0"
+    # GoCD ships with NO authentication configured:
+    # anyone who can reach a fresh server can take over
+    # its administration. Shipping a fixed password
+    # would ship a known secret, so this entrypoint
+    # seeds password-file authentication before the
+    # server first starts: it generates a random admin
+    # password, saves it as .password in the TOS data
+    # folder (mode 600), writes its SHA1 hash (the
+    # htpasswd {SHA} format the bundled password-file
+    # plugin supports) as admin in
+    # config/password.properties, and seeds
+    # config/cruise-config.xml with that auth config
+    # plus admin as administrator -- each only when
+    # absent, so later starts and user changes are
+    # never overwritten. No credential is packaged.
+    # It then execs the image's own entrypoint
+    # unchanged (tini-static + /docker-entrypoint.sh,
+    # verified from the registry config blobs for both
+    # arches). Verified live: unauthenticated requests
+    # are refused, the generated password signs in as
+    # administrator, a wrong password is rejected.
+    entrypoint: ["sh", "-c", "mkdir -p /godata/config; if [ ! -s /godata/.password ]; then head -c 18 /dev/urandom | od -An -tx1 | tr -d ' \\n' > /godata/.password && chmod 600 /godata/.password; fi; if [ ! -e /godata/config/password.properties ]; then printf 'admin:{SHA}%s\\n' \"$$(printf %s \"$$(cat /godata/.password)\" | sha1sum | cut -d' ' -f1 | xxd -r -p | base64)\" > /godata/config/password.properties && chmod 600 /godata/config/password.properties; fi; if [ ! -e /godata/config/cruise-config.xml ]; then printf '%s\\n' '<?xml version=\"1.0\" encoding=\"utf-8\"?>' '<cruise xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:noNamespaceSchemaLocation=\"cruise-config.xsd\" schemaVersion=\"139\">' '  <server>' '    <security>' '      <authConfigs>' '        <authConfig id=\"password-file\" pluginId=\"cd.go.authentication.passwordfile\">' '          <property>' '            <key>PasswordFilePath</key>' '            <value>/godata/config/password.properties</value>' '          </property>' '        </authConfig>' '      </authConfigs>' '      <admins>' '        <user>admin</user>' '      </admins>' '    </security>' '    <artifacts>' '      <artifactsDir>artifacts</artifactsDir>' '    </artifacts>' '  </server>' '</cruise>' > /godata/config/cruise-config.xml; fi; exec tini-static -g -- /docker-entrypoint.sh"]
+    # The connection is plain HTTP and GoCD can hold
+    # pipeline secrets, so use it only on a trusted
+    # LAN and never expose it to the internet (see the
+    # .lang, disclosed in all 26 languages).
+    healthcheck:
+      # The image ships no HEALTHCHECK, so the compose
+      # probes the upstream health endpoint
+      # /go/api/v1/health with the image's curl; it
+      # answers 200 {"health":"OK"} once the server is
+      # up, before any login. Proxy variables are unset
+      # first so the probe always goes directly to
+      # loopback. Verified live: exit 0 against the
+      # running server, exit 1 against a wrong port.
+      test: ["CMD-SHELL", "unset http_proxy https_proxy HTTP_PROXY HTTPS_PROXY; curl -fsS -o /dev/null http://127.0.0.1:8153/go/api/v1/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 120s
+
+x-app-meta:
+  web:
+    port: 18177
+    protocol: http

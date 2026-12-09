@@ -1,0 +1,137 @@
+# ============================================================
+# Multilingual file for the GoCD Server TOS 7 Docker application.
+# File name MUST be: gocd-server.lang
+# 26 languages per guide 8.5.1. Sections not translated are filled
+# with the English text (allowed by guide 9.2 / 8.5.3).
+# __PUBLISHER__ is replaced by tos_pipeline.py at build time.
+# ============================================================
+
+[zh-cn]
+name = "GoCD Server"
+auth = "__PUBLISHER__"
+descript = "GoCD Server 是运行在您的 TerraMaster NAS 上的持续交付服务器，全部在单个容器内。基于官方 gocd/gocd-server 容器镜像打包（Apache-2.0）。它只是服务器：运行流水线作业需要单独的 GoCD Agent，本应用不包含。以 admin 登录，密码在首次启动时生成并保存在应用数据文件夹的 .password 文件中；不预置任何凭据。配置、历史记录和制品保存在应用数据文件夹中。它使用明文 HTTP 并可能保存流水线密钥，请仅在可信局域网中使用，切勿暴露到互联网。它需要约 1 GB 内存。首次下载约 255 MB。"
+
+[zh-hk]
+name = "GoCD Server"
+auth = "__PUBLISHER__"
+descript = "GoCD Server 是運行在您的 TerraMaster NAS 上的持續交付伺服器，全部在單個容器內。基於官方 gocd/gocd-server 容器映像打包（Apache-2.0）。它只是伺服器：運行流水線作業需要單獨的 GoCD Agent，本應用不包含。以 admin 登入，密碼在首次啟動時產生並保存在應用程式資料夾的 .password 檔案中；不預置任何憑證。設定、歷史記錄和製品保存在應用程式資料夾中。它使用明文 HTTP 並可能保存流水線密鑰，請僅在可信區域網路中使用，切勿暴露到網際網路。它需要約 1 GB 記憶體。首次下載約 255 MB。"
+
+[en-us]
+name = "GoCD Server"
+auth = "__PUBLISHER__"
+descript = "GoCD Server is a continuous delivery server on your TerraMaster NAS, in a single container. Packaged from the official gocd/gocd-server container image (Apache-2.0). It is the server only: running pipeline jobs requires a separate GoCD Agent, which is not included. Sign in as admin with the password generated on first start and saved as .password in the app data folder; no credential is packaged. Configuration, history and artifacts stay in the app data folder. It serves plain HTTP and can hold pipeline secrets, so use it only on a trusted LAN and never expose it to the internet. It needs about 1 GB of memory. First download about 255 MB."
+
+[ko-kr]
+name = "GoCD Server"
+auth = "__PUBLISHER__"
+descript = "GoCD Server는 TerraMaster NAS에서 단일 컨테이너로 실행되는 지속적 전달 서버입니다. 공식 gocd/gocd-server 컨테이너 이미지(Apache-2.0)로 패키징되었습니다. 서버만 포함되어 있으며 파이프라인 작업을 실행하려면 별도의 GoCD Agent가 필요하고, 이 앱에는 포함되어 있지 않습니다. 첫 시작 시 생성되어 앱 데이터 폴더의 .password에 저장된 비밀번호로 admin으로 로그인합니다. 사전 설정된 자격 증명은 없습니다. 구성, 기록 및 아티팩트는 앱 데이터 폴더에 보관됩니다. 평문 HTTP로 제공되며 파이프라인 비밀을 보관할 수 있으므로 신뢰할 수 있는 LAN에서만 사용하고 인터넷에 노출하지 마십시오. 약 1 GB의 메모리가 필요합니다. 첫 다운로드는 약 255 MB입니다."
+
+[ja-jp]
+name = "GoCD Server"
+auth = "__PUBLISHER__"
+descript = "GoCD Server は TerraMaster NAS 上の単一コンテナで動く継続的デリバリーサーバです。公式 gocd/gocd-server コンテナイメージ（Apache-2.0）でパッケージングされています。サーバのみで、パイプラインジョブの実行には別途 GoCD Agent が必要です（本アプリには含まれません）。ログインは admin で、パスワードは初回起動時に生成されアプリのデータフォルダ内の .password に保存されます。事前に用意された認証情報はありません。設定・履歴・成果物はアプリのデータフォルダに保存されます。平文 HTTP で提供され、パイプラインの秘密情報を保持しうるため、信頼できる LAN 内でのみ使用し、インターネットに公開しないでください。メモリは約 1 GB 必要です。初回ダウンロードは約 255 MB です。"
+
+[de-de]
+name = "GoCD Server"
+auth = "__PUBLISHER__"
+descript = "GoCD Server ist ein Continuous-Delivery-Server auf Ihrem TerraMaster NAS in einem einzigen Container. Gepackt aus dem offiziellen gocd/gocd-server-Container-Image (Apache-2.0). Es ist nur der Server: Zum Ausführen von Pipeline-Jobs ist ein separater GoCD Agent erforderlich, der nicht enthalten ist. Melden Sie sich als admin mit dem beim ersten Start erzeugten Passwort an, das als .password im App-Datenordner gespeichert wird; keine Zugangsdaten sind vorinstalliert. Konfiguration, Verlauf und Artefakte bleiben im App-Datenordner. Es läuft über unverschlüsseltes HTTP und kann Pipeline-Geheimnisse enthalten: nur im vertrauenswürdigen LAN verwenden, niemals dem Internet aussetzen. Es braucht etwa 1 GB Speicher. Erster Download etwa 255 MB."
+
+[fr-fr]
+name = "GoCD Server"
+auth = "__PUBLISHER__"
+descript = "GoCD Server est un serveur de livraison continue sur votre NAS TerraMaster, dans un seul conteneur. Packagé à partir de l'image de conteneur officielle gocd/gocd-server (Apache-2.0). C'est le serveur uniquement : l'exécution des tâches de pipeline nécessite un GoCD Agent séparé, non inclus. Connectez-vous en tant qu'admin avec le mot de passe généré au premier démarrage et enregistré dans .password du dossier de données ; aucun identifiant n'est préinstallé. La configuration, l'historique et les artefacts restent dans le dossier de données. En HTTP en clair, il peut contenir des secrets de pipeline : réseau local de confiance uniquement, ne l'exposez jamais à Internet. Il nécessite environ 1 Go de mémoire. Premier téléchargement d'environ 255 Mo."
+
+[it-it]
+name = "GoCD Server"
+auth = "__PUBLISHER__"
+descript = "GoCD Server è un server di continuous delivery sul tuo NAS TerraMaster, in un singolo container. Pacchettizzato dall'immagine container ufficiale gocd/gocd-server (Apache-2.0). È solo il server: per eseguire i job delle pipeline serve un GoCD Agent separato, non incluso. Accedi come admin con la password generata al primo avvio e salvata come .password nella cartella dati dell'app; nessuna credenziale è preinstallata. Configurazione, cronologia e artefatti restano nella cartella dati dell'app. Usa HTTP in chiaro e può contenere segreti delle pipeline: solo LAN fidata, non esporlo mai a Internet. Richiede circa 1 GB di memoria. Primo download circa 255 MB."
+
+[es-es]
+name = "GoCD Server"
+auth = "__PUBLISHER__"
+descript = "GoCD Server es un servidor de entrega continua en tu NAS TerraMaster, en un solo contenedor. Empaquetado desde la imagen de contenedor oficial gocd/gocd-server (Apache-2.0). Es solo el servidor: ejecutar trabajos de pipeline requiere un GoCD Agent separado, no incluido. Inicia sesión como admin con la contraseña generada en el primer arranque y guardada como .password en la carpeta de datos de la app; no hay ninguna credencial preinstalada. La configuración, el historial y los artefactos se quedan en la carpeta de datos de la app. Usa HTTP sin cifrar y puede guardar secretos de pipeline: solo en una LAN de confianza, nunca lo expongas a Internet. Necesita unos 1 GB de memoria. Primera descarga de unos 255 MB."
+
+[hu-hu]
+name = "GoCD Server"
+auth = "__PUBLISHER__"
+descript = "A GoCD Server egy folyamatos szállítási kiszolgáló a TerraMaster NAS-án, egyetlen konténerben. A hivatalos gocd/gocd-server konténerképből csomagolva (Apache-2.0). Csak a kiszolgáló: a pipeline-feladatok futtatásához külön GoCD Agent szükséges, amely nem része az alkalmazásnak. Jelentkezzen be adminként az első indításkor generált, az alkalmazás adatmappájában .password néven mentett jelszóval; előre telepített hitelesítő adat nincs. A konfiguráció, az előzmények és az artefaktumok az alkalmazás adatmappájában maradnak. Titkosítatlan HTTP-t használ és pipeline-titkokat tárolhat: csak megbízható LAN-on használja, soha ne tegye ki az internetnek. Körülbelül 1 GB memóriára van szüksége. Az első letöltés körülbelül 255 MB."
+
+[pl-pl]
+name = "GoCD Server"
+auth = "__PUBLISHER__"
+descript = "GoCD Server to serwer ciągłego dostarczania na Twoim NAS TerraMaster, w jednym kontenerze. Spakowany z oficjalnego obrazu kontenera gocd/gocd-server (Apache-2.0). To tylko serwer: uruchamianie zadań pipeline wymaga osobnego GoCD Agenta, który nie jest dołączony. Zaloguj się jako admin hasłem wygenerowanym przy pierwszym uruchomieniu i zapisanym jako .password w folderze danych aplikacji; żadne dane logowania nie są preinstalowane. Konfiguracja, historia i artefakty pozostają w folderze danych aplikacji. Używa niezaszyfrowanego HTTP i może przechowywać sekrety pipeline: tylko zaufana sieć LAN, nigdy nie wystawiaj go do internetu. Potrzebuje około 1 GB pamięci. Pierwsze pobranie około 255 MB."
+
+[tr-tr]
+name = "GoCD Server"
+auth = "__PUBLISHER__"
+descript = "GoCD Server, TerraMaster NAS'ınızda tek bir kapsayıcıda çalışan bir sürekli teslim sunucusudur. Resmi gocd/gocd-server kapsayıcı görüntüsünden (Apache-2.0) paketlenmiştir. Yalnızca sunucudur: pipeline işlerini çalıştırmak için ayrı bir GoCD Agent gerekir ve dahil değildir. İlk başlatmada oluşturulan ve uygulama veri klasöründe .password olarak kaydedilen parolayla admin olarak oturum açın; önceden yüklenmiş kimlik bilgisi yoktur. Yapılandırma, geçmiş ve yapıtlar uygulama veri klasöründe kalır. Şifresiz HTTP kullanır ve pipeline gizli bilgilerini tutabilir: yalnızca güvenilir bir LAN'da kullanın, asla internete açmayın. Yaklaşık 1 GB belleğe ihtiyaç duyar. İlk indirme yaklaşık 255 MB'dir."
+
+[ru-ru]
+name = "GoCD Server"
+auth = "__PUBLISHER__"
+descript = "GoCD Server — сервер непрерывной доставки на вашем NAS TerraMaster в одном контейнере. Собран из официального образа контейнера gocd/gocd-server (Apache-2.0). Это только сервер: для запуска заданий конвейера нужен отдельный GoCD Agent, который не включён. Войдите как admin с паролем, созданным при первом запуске и сохранённым как .password в папке данных приложения; учётные данные не предустановлены. Конфигурация, история и артефакты остаются в папке данных приложения. Использует незашифрованный HTTP и может хранить секреты конвейеров: только доверенная локальная сеть, никогда не открывайте доступ из интернета. Требуется около 1 ГБ памяти. Первая загрузка около 255 МБ."
+
+[pt-pt]
+name = "GoCD Server"
+auth = "__PUBLISHER__"
+descript = "O GoCD Server é um servidor de entrega contínua no seu NAS TerraMaster, num único contentor. Empacotado a partir da imagem de contentor oficial gocd/gocd-server (Apache-2.0). É apenas o servidor: executar tarefas de pipeline requer um GoCD Agent separado, não incluído. Inicie sessão como admin com a palavra-passe gerada no primeiro arranque e guardada como .password na pasta de dados da app; nenhuma credencial está pré-instalada. A configuração, o histórico e os artefactos ficam na pasta de dados da app. Usa HTTP sem encriptação e pode guardar segredos de pipeline: apenas numa LAN de confiança, nunca o exponha à Internet. Precisa de cerca de 1 GB de memória. Primeira transferência de cerca de 255 MB."
+
+[cs-cz]
+name = "GoCD Server"
+auth = "__PUBLISHER__"
+descript = "GoCD Server je server průběžného doručování na vašem NAS TerraMaster v jednom kontejneru. Zabalen z oficiálního obrazu kontejneru gocd/gocd-server (Apache-2.0). Je to pouze server: spouštění úloh pipeline vyžaduje samostatného GoCD Agenta, který není součástí. Přihlaste se jako admin heslem vytvořeným při prvním spuštění a uloženým jako .password ve složce dat aplikace; žádné přihlašovací údaje nejsou předinstalovány. Konfigurace, historie a artefakty zůstávají ve složce dat aplikace. Používá nešifrované HTTP a může uchovávat tajemství pipeline: pouze důvěryhodná LAN, nikdy jej nevystavujte internetu. Potřebuje asi 1 GB paměti. První stažení asi 255 MB."
+
+[da-dk]
+name = "GoCD Server"
+auth = "__PUBLISHER__"
+descript = "GoCD Server er en continuous delivery-server på din TerraMaster NAS i en enkelt container. Pakket fra det officielle gocd/gocd-server-containerimage (Apache-2.0). Det er kun serveren: kørsel af pipeline-job kræver en separat GoCD Agent, som ikke er inkluderet. Log ind som admin med adgangskoden, der genereres ved første start og gemmes som .password i appens datamappe; ingen legitimationsoplysninger er forudinstalleret. Konfiguration, historik og artefakter bliver i appens datamappe. Den bruger ukrypteret HTTP og kan indeholde pipeline-hemmeligheder: kun på et betroet LAN, udstil den aldrig til internettet. Den kræver cirka 1 GB hukommelse. Første download cirka 255 MB."
+
+[nl-nl]
+name = "GoCD Server"
+auth = "__PUBLISHER__"
+descript = "GoCD Server is een continuous-deliveryserver op uw TerraMaster NAS, in één container. Verpakt vanuit de officiële gocd/gocd-server-containerimage (Apache-2.0). Het is alleen de server: het uitvoeren van pipeline-jobs vereist een aparte GoCD Agent, die niet is inbegrepen. Meld u aan als admin met het wachtwoord dat bij de eerste start wordt gegenereerd en als .password in de app-gegevensmap wordt opgeslagen; er zijn geen inloggegevens voorgeïnstalleerd. Configuratie, geschiedenis en artefacten blijven in de app-gegevensmap. Het gebruikt onversleuteld HTTP en kan pipeline-geheimen bevatten: alleen op een vertrouwd LAN, stel het nooit bloot aan internet. Het heeft ongeveer 1 GB geheugen nodig. Eerste download ongeveer 255 MB."
+
+[nb-no]
+name = "GoCD Server"
+auth = "__PUBLISHER__"
+descript = "GoCD Server er en continuous delivery-server på din TerraMaster NAS i én container. Pakket fra det offisielle gocd/gocd-server-containerbildet (Apache-2.0). Det er kun serveren: kjøring av pipeline-jobber krever en separat GoCD Agent, som ikke er inkludert. Logg inn som admin med passordet som genereres ved første oppstart og lagres som .password i appens datamappe; ingen legitimasjon er forhåndsinstallert. Konfigurasjon, historikk og artefakter blir i appens datamappe. Den bruker ukryptert HTTP og kan inneholde pipeline-hemmeligheter: kun på et pålitelig LAN, aldri eksponer den for internett. Den trenger omtrent 1 GB minne. Første nedlasting omtrent 255 MB."
+
+[sv-se]
+name = "GoCD Server"
+auth = "__PUBLISHER__"
+descript = "GoCD Server är en continuous delivery-server på din TerraMaster NAS i en enda container. Paketerad från den officiella gocd/gocd-server-containeravbildningen (Apache-2.0). Det är endast servern: att köra pipeline-jobb kräver en separat GoCD Agent, som inte ingår. Logga in som admin med lösenordet som genereras vid första start och sparas som .password i appens datamapp; inga inloggningsuppgifter är förinstallerade. Konfiguration, historik och artefakter stannar i appens datamapp. Den använder okrypterad HTTP och kan innehålla pipeline-hemligheter: endast på ett betrott LAN, exponera den aldrig mot internet. Den behöver cirka 1 GB minne. Första nedladdningen cirka 255 MB."
+
+[el-gr]
+name = "GoCD Server"
+auth = "__PUBLISHER__"
+descript = "Το GoCD Server είναι ένας διακομιστής συνεχούς παράδοσης στο NAS TerraMaster σας, σε ένα μόνο κοντέινερ. Συσκευασμένο από την επίσημη εικόνα κοντέινερ gocd/gocd-server (Apache-2.0). Είναι μόνο ο διακομιστής: η εκτέλεση εργασιών pipeline απαιτεί ξεχωριστό GoCD Agent, που δεν περιλαμβάνεται. Συνδεθείτε ως admin με τον κωδικό που δημιουργείται στην πρώτη εκκίνηση και αποθηκεύεται ως .password στον φάκελο δεδομένων της εφαρμογής· κανένα διαπιστευτήριο δεν είναι προεγκατεστημένο. Η διαμόρφωση, το ιστορικό και τα τεχνουργήματα παραμένουν στον φάκελο δεδομένων. Χρησιμοποιεί μη κρυπτογραφημένο HTTP και μπορεί να κρατά μυστικά pipeline: μόνο σε αξιόπιστο LAN, μην το εκθέτετε ποτέ στο διαδίκτυο. Χρειάζεται περίπου 1 GB μνήμης. Πρώτη λήψη περίπου 255 MB."
+
+[ro-ro]
+name = "GoCD Server"
+auth = "__PUBLISHER__"
+descript = "GoCD Server este un server de livrare continuă pe NAS-ul dvs. TerraMaster, într-un singur container. Împachetat din imaginea oficială de container gocd/gocd-server (Apache-2.0). Este doar serverul: rularea joburilor de pipeline necesită un GoCD Agent separat, care nu este inclus. Conectați-vă ca admin cu parola generată la prima pornire și salvată ca .password în folderul de date al aplicației; nicio acreditare nu este preinstalată. Configurația, istoricul și artefactele rămân în folderul de date al aplicației. Folosește HTTP necriptat și poate păstra secrete de pipeline: doar într-o rețea LAN de încredere, nu îl expuneți niciodată la internet. Are nevoie de aproximativ 1 GB de memorie. Prima descărcare aproximativ 255 MB."
+
+[th-th]
+name = "GoCD Server"
+auth = "__PUBLISHER__"
+descript = "GoCD Server คือเซิร์ฟเวอร์การส่งมอบอย่างต่อเนื่องบน NAS TerraMaster ของคุณ ในคอนเทนเนอร์เดียว แพ็กเกจจากอิมเมจคอนเทนเนอร์อย่างเป็นทางการ gocd/gocd-server (Apache-2.0) เป็นเพียงเซิร์ฟเวอร์เท่านั้น การรันงานไปป์ไลน์ต้องใช้ GoCD Agent แยกต่างหาก ซึ่งไม่รวมอยู่ในแอปนี้ เข้าสู่ระบบในชื่อ admin ด้วยรหัสผ่านที่สร้างเมื่อเริ่มครั้งแรกและบันทึกเป็น .password ในโฟลเดอร์ข้อมูลแอป ไม่มีข้อมูลประจำตัวที่ติดตั้งไว้ล่วงหน้า การกำหนดค่า ประวัติ และอาร์ติแฟกต์อยู่ในโฟลเดอร์ข้อมูลแอป ใช้ HTTP แบบไม่เข้ารหัสและอาจเก็บความลับของไปป์ไลน์ ใช้เฉพาะใน LAN ที่เชื่อถือได้เท่านั้น และอย่าเปิดเผยสู่อินเทอร์เน็ต ต้องการหน่วยความจำประมาณ 1 GB ดาวน์โหลดครั้งแรกประมาณ 255 MB"
+
+[vi-vn]
+name = "GoCD Server"
+auth = "__PUBLISHER__"
+descript = "GoCD Server là máy chủ phân phối liên tục trên NAS TerraMaster của bạn, trong một vùng chứa duy nhất. Đóng gói từ hình ảnh vùng chứa chính thức gocd/gocd-server (Apache-2.0). Đây chỉ là máy chủ: chạy các công việc pipeline cần một GoCD Agent riêng, không được bao gồm. Đăng nhập với tên admin bằng mật khẩu được tạo khi khởi động lần đầu và lưu dưới dạng .password trong thư mục dữ liệu ứng dụng; không có thông tin đăng nhập nào được cài sẵn. Cấu hình, lịch sử và hiện vật nằm trong thư mục dữ liệu ứng dụng. Nó dùng HTTP không mã hóa và có thể chứa bí mật pipeline: chỉ dùng trên LAN đáng tin cậy, không bao giờ phơi bày ra internet. Cần khoảng 1 GB bộ nhớ. Tải xuống lần đầu khoảng 255 MB."
+
+[id-id]
+name = "GoCD Server"
+auth = "__PUBLISHER__"
+descript = "GoCD Server adalah server pengiriman berkelanjutan di NAS TerraMaster Anda, dalam satu kontainer. Dikemas dari image kontainer resmi gocd/gocd-server (Apache-2.0). Ini hanya servernya: menjalankan job pipeline memerlukan GoCD Agent terpisah, yang tidak disertakan. Masuk sebagai admin dengan kata sandi yang dibuat saat pertama kali dimulai dan disimpan sebagai .password di folder data aplikasi; tidak ada kredensial yang terpasang. Konfigurasi, riwayat, dan artefak tetap di folder data aplikasi. Menggunakan HTTP tanpa enkripsi dan dapat menyimpan rahasia pipeline: hanya di LAN tepercaya, jangan pernah mengeksposnya ke internet. Membutuhkan memori sekitar 1 GB. Unduhan pertama sekitar 255 MB."
+
+[ar-sa]
+name = "GoCD Server"
+auth = "__PUBLISHER__"
+descript = "GoCD Server هو خادم تسليم مستمر على جهاز NAS TerraMaster الخاص بك، في حاوية واحدة. مُعبأ من صورة الحاوية الرسمية gocd/gocd-server (Apache-2.0). إنه الخادم فقط: تشغيل مهام خطوط الأنابيب يتطلب GoCD Agent منفصلاً غير مضمن. سجّل الدخول باسم admin بكلمة المرور التي تُنشأ عند أول تشغيل وتُحفظ باسم .password في مجلد بيانات التطبيق؛ لا توجد بيانات اعتماد مثبتة مسبقاً. تبقى الإعدادات والسجل والمنتجات في مجلد بيانات التطبيق. يستخدم HTTP غير مشفر ويمكن أن يحتوي على أسرار خطوط الأنابيب: استخدمه فقط على شبكة محلية موثوقة ولا تعرّضه للإنترنت أبداً. يحتاج إلى حوالي 1 GB من الذاكرة. التنزيل الأول حوالي 255 MB."
+
+[he-il]
+name = "GoCD Server"
+auth = "__PUBLISHER__"
+descript = "GoCD Server הוא שרת אספקה רציפה על ה-NAS TerraMaster שלך, במכולה אחת. ארוז מתמונת המכולה הרשמית gocd/gocd-server (Apache-2.0). זהו השרת בלבד: הרצת משימות pipeline דורשת GoCD Agent נפרד, שאינו כלול. היכנס כ-admin עם הסיסמה שנוצרת בהפעלה הראשונה ונשמרת כ-.password בתיקיית נתוני האפליקציה; אין פרטי כניסה מותקנים מראש. התצורה, ההיסטוריה והתוצרים נשארים בתיקיית נתוני האפליקציה. הוא משתמש ב-HTTP לא מוצפן ויכול להכיל סודות pipeline: רק ברשת מקומית מהימנה, לעולם אל תחשוף אותו לאינטרנט. דרוש כ-1 GB זיכרון. ההורדה הראשונה כ-255 MB."
